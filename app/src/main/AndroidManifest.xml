@@ -5,7 +5,7 @@
         android:supportsRtl="true">
         <service
             android:name=".GoogleTileService"
-            android:description="Opens Google in your default browser"
+            android:description=""
             android:exported="true"
             android:icon="@drawable/google_g"
             android:label="Google"
