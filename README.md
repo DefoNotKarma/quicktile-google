@@ -1,26 +1,49 @@
 # Google Quick Tile
 
-A tiny Android Quick Settings tile that opens https://www.google.com in the device's default browser.
+A lightweight Android Quick Settings tile that provides quick access to Google Search directly from the notification shade.
 
-## Build without Android Studio (using GitHub Actions)
+## Features
 
-This project includes `.github/workflows/build.yml`, which builds the APK on GitHub's cloud runner.
+- **Quick access:** Open Google Search with a single tap from Quick Settings.
+- **Minimal design:** Uses a simple monochrome Google-inspired icon.
+- **Lightweight:** Designed to do one thing without unnecessary functionality.
+- **No app drawer clutter:** Does not require a conventional launcher icon.
+- **Minimal permissions:** Requests only the permissions needed for its functionality.
 
-1. On your phone, sign in to GitHub in a browser and create a **public** repository named `GoogleQuickTile` (a private repository also works if your account allows Actions).
-2. Unzip this project on your phone.
-3. Open the new repository on GitHub, choose **Add file → Upload files**, and upload the *contents* of the `GoogleQuickTile` folder, keeping the `.github/workflows/build.yml` path intact. Make sure hidden files are shown by your file picker; if it hides `.github`, create the workflow file using GitHub's **Add file → Create new file** and name it `.github/workflows/build.yml`.
-4. Commit the upload to the `main` branch. GitHub Actions should start automatically.
-5. Open the repository's **Actions** tab, select **Build Google Quick Tile APK**, open the latest successful run, and download the `GoogleQuickTile-debug-apk` artifact.
-6. Extract the downloaded artifact ZIP and tap `app-debug.apk` to install it. Android may ask you to allow installs from your browser or file manager.
+## How It Works
 
-No Android Studio is needed. GitHub account and internet access are required for this cloud build.
+The project uses Android's `TileService` API to add a custom tile to the Quick Settings panel.
 
-## Add the tile on Xiaomi / HyperOS
+When tapped, the tile launches the Google app's search interface, allowing you to start a search without manually opening the app.
 
-1. Install the APK.
-2. Swipe down to open Control Center / Quick Settings.
-3. Tap **Edit** (usually the pencil icon).
-4. Find **Google** under available tiles and drag it into the active area.
-5. Tap the tile to open Google in your default browser.
+## Installation
 
-The project has no launcher Activity, so it should not add an app-drawer icon. It requests no runtime permissions.
+1. Download the latest APK from the repository's **Releases** or build artifacts.
+2. Install the APK.
+3. Open the Quick Settings panel.
+4. Enter edit mode and locate **Google Quick Tile**.
+5. Add the tile to your active Quick Settings.
+
+## Building
+
+The project uses Gradle and can be built through GitHub Actions.
+
+To build locally:
+
+```bash
+gradle assembleDebug
+```
+
+The generated APK will be available under:
+
+```text
+app/build/outputs/apk/debug/
+```
+
+## Permissions
+
+The application is designed to keep permissions to a minimum. It does not require access to contacts, location, storage, or other personal data.
+
+## License
+
+See the repository's license file for usage and redistribution terms.
