@@ -9,40 +9,42 @@ import android.service.quicksettings.TileService;
 
 public class GoogleTileService extends TileService {
 
-    private static final String GOOGLE_PACKAGE =
-            "com.google.android.googlequicksearchbox";
-
     @Override
     public void onClick() {
         super.onClick();
 
-        // Get the launch intent for the Google app
-        Intent intent = getPackageManager()
-                .getLaunchIntentForPackage(GOOGLE_PACKAGE);
+        // Open Google app's search interface
+        Intent intent = new Intent(Intent.ACTION_WEB_SEARCH);
 
-        // Launch Google if installed
-        if (intent != null) {
+        intent.setPackage(
+            "com.google.android.googlequicksearchbox"
+        );
 
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        // Request an empty search so the user can start typing
+        intent.putExtra("query", "");
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-
-                PendingIntent pendingIntent = PendingIntent.getActivity(
-                        this,
-                        0,
-                        intent,
-                        PendingIntent.FLAG_UPDATE_CURRENT |
-                        PendingIntent.FLAG_IMMUTABLE
-                );
-
-                startActivityAndCollapse(pendingIntent);
-
-            } else {
-                startActivityAndCollapse(intent);
-            }
+        if (intent.resolveActivity(getPackageManager()) == null) {
+            return;
         }
 
-        // Reset tile state
+        if (Build.VERSION.SDK_INT >= 34) {
+
+            PendingIntent pendingIntent = PendingIntent.getActivity(
+                this,
+                0,
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT |
+                PendingIntent.FLAG_IMMUTABLE
+            );
+
+            startActivityAndCollapse(pendingIntent);
+
+        } else {
+            startActivityAndCollapse(intent);
+        }
+
+        // Reset Quick Settings tile
         Tile tile = getQsTile();
 
         if (tile != null) {
